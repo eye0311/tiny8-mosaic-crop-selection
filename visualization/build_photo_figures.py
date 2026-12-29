@@ -364,8 +364,21 @@ def build(dataset, folder, predictions_dir):
             check(ranking["pool"] == 1740 and ranking["eligible"] == 815
                   and ranking["top_loss_windows"] == cases["selection"]["top_loss_windows"], "Ranking")
         publish(folder, {"validation_ranking.json": json.dumps(ranking, indent=2, allow_nan=False).encode()})
-    plots.export([(plots.F2, lambda: (plots.method(canvas, crops, info), {"training": info}), 4),
-                  (plots.F7, lambda: (plots.qualitative(scenes), cases), 6)], folder, "photo_audit.json")
+
+    def draw_mosaic():
+        result = plots.method(canvas, crops, info)
+        titles = [ax.texts[0].get_text() for ax in result[0].axes[-3:]]
+        check(titles == ["C (W0)", "All8 (W4)", "Tiny8 (W2)"], "Crop titles")
+        return result, {"training": info}
+
+    def draw_scenes():
+        result = plots.qualitative(scenes)
+        titles = [ax.texts[0].get_text() for ax in result[0].axes[1:]]
+        check(titles == ["Context", "C · 7/23", "Tiny8 · 11/23 (+4)",
+                         "Context", "C · 10/14", "Tiny8 · 6/14 (−4)"], "Validation titles")
+        return result, cases
+
+    plots.export([(plots.F2, draw_mosaic, 4), (plots.F7, draw_scenes, 6)], folder, "photo_audit.json")
 
 
 if __name__ == "__main__":

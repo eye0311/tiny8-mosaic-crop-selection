@@ -162,7 +162,8 @@ def method(canvas, crops, info):
         outline(a, x, y, info["side"], info["side"], ink, [1.3, 1.25, 1.8][i],
                 extra=1.15, dash=(4, 2.2) if i == 1 else None)
         a.annotate(("C", "All8", "Tiny8")[i], (x, y), xytext=(3.5, -3.5), textcoords="offset points",
-                   color=p.MUTED if i == 1 else ink, weight="bold", ha="left", va="top",
+                   color=p.MUTED if i == 1 else ink, weight="bold" if i == 2 else "normal",
+                   ha="left", va="top",
                    bbox=dict(fc=p.WHITE, ec="none", alpha=1, pad=.8), alpha=1)
 
     b = fig.add_subplot(gs[0, 2])
@@ -183,7 +184,8 @@ def method(canvas, crops, info):
     for k, name, ink, mid, y in [(0, "C", p.C, .37, 27), (4, "All8", p.MUTED, 4, 99),
                                  (2, "Tiny8", p.TINY8, 2, 57)]:
         b.plot([k, mid], [total[k]+1, y-13], color=ink, lw=.72, alpha=1)
-        b.text(mid, y, name, ha="center", va="center", weight="bold", color=ink, alpha=1)
+        b.text(mid, y, name, ha="center", va="center", color=ink,
+               weight="bold" if name == "Tiny8" else "normal", alpha=1)
         text = f"{tiny[k]} tiny" if k == 2 else f"{total[k]} total, {tiny[k]} tiny"
         b.text(mid, y-7.7, text, ha="center", va="center", color=ink, fontsize=8, alpha=1)
     for k in np.flatnonzero(tiny):
@@ -201,7 +203,7 @@ def method(canvas, crops, info):
         photo(ax, pixels)
         k = info["windows"][i]
         ink = (p.C, p.MUTED, p.TINY8)[i]
-        heading(ax, ("Default C", "All8", "Tiny8")[i]+f" (W{k})", ink)
+        heading(ax, ("C", "All8", "Tiny8")[i]+f" (W{k})", ink)
         heading(ax, f"{tiny[k]} tiny / {total[k]} total", p.TINY8 if i==2 else p.INK, below=True)
         for x0, y0, x1, y1 in boxes:
             outline(ax, x0, y0, x1-x0, y1-y0, p.GOLD, .65, p.TINY8, .9)
@@ -244,13 +246,12 @@ def cost(rows, winners, reduction):
         check(bar.get_width() == h and bar.get_x() == 0, "Training time")
         ax.text(h-.15, y, f"{h:.3f} h", color=p.WHITE, va="center", ha="right", alpha=1)
         for x, score, best in zip(cols, scores, winners):
-            color = p.TINY8 if best == name == "Tiny8" else p.INK
-            cell(x+4.65, y, f"{score:.3f}", color, name == best, "right")
+            cell(x+4.65, y, f"{score:.3f}", bold=name == best, align="right")
     lo, hi = rows["Tiny8"][0], rows["Full960"][0]
     # Here one vertical axis unit is one mm, increasing downwards.
     y = ax.patches[1].get_y() - 1.55
-    ax.plot([lo, lo, hi, hi], [y+1.2, y, y, y+1.2], color=p.TINY8, lw=.8, alpha=1)
-    ax.text((lo+hi)/2, y-3, f"{reduction:.1f}% less training time", color=p.TINY8,
+    ax.plot([lo, lo, hi, hi], [y+1.2, y, y, y+1.2], color=p.MUTED, lw=.8, alpha=1)
+    ax.text((lo+hi)/2, y-3, f"−{reduction:.1f}% vs Full960", color=p.TINY8,
             va="center", ha="center", weight="bold", alpha=1)
     return fig, spec
 
@@ -283,9 +284,8 @@ def qualitative(scenes):
         for j, m in enumerate(("C", "Tiny8"), 1):
             ax = fig.add_subplot(gs[slot, j])
             photo(ax, image[y0:y1, x0:x1])
-            title = "Default C" if m == "C" else m
             delta = f" ({d['delta']:+d})".replace("-", "−") if m == "Tiny8" else ""
-            heading(ax, f"{title} · {d[m]}/{d['n']}{delta}", p.METHOD[m])
+            heading(ax, f"{m} · {d[m]}/{d['n']}{delta}", p.METHOD[m])
             for t in sorted(d["targets"], key=lambda t: t["C"] != t["Tiny8"]):
                 x, y, u, v = t["xyxy"]
                 same = t["C"] == t["Tiny8"]
@@ -503,7 +503,7 @@ def loading():
     ratio = rows["C"]["counts"]["Mosaic border"]/rows["A"]["counts"]["Mosaic border"]
     center = rows["C"]["percent"]["Survived"] + rows["C"]["percent"]["Mosaic border"]/2
     b.plot([center, center], [37.6, 39.9], color=p.LOSS, lw=.65, alpha=1)
-    b.text(center, 42, f"{ratio:.1f}× vs A", color=p.LOSS, ha="center", va="center", fontsize=8,
+    b.text(center, 42, f"{ratio:.1f}× vs A", color=p.LOSS, weight="bold", ha="center", va="center", fontsize=8,
            bbox=dict(fc=p.WHITE, ec="none", pad=.35, alpha=1))
     panel_headings(fig, [a, slot], [f"{2*SIDE} × {2*SIDE} Mosaic", f"{n:,} tiny exposures per path"],
                    dx_mm=0, dy_mm=.95)
@@ -545,7 +545,7 @@ def coverage():
             deltas[f"{name}-{base}"] = delta
             label = f"{delta:+.2f} pp vs {base}".replace("-", "−")
             ax.annotate(label, (value, i), xytext=(39, 0), textcoords="offset points",
-                        color=p.LOSS if name=="C" else p.TINY8, weight=weight,
+                        color=p.C if name == "C" else p.TINY8, weight=weight,
                         va="center", alpha=1, bbox=dict(fc=p.WHITE, ec="none", pad=.35, alpha=1))
     return (fig, spec), dict(source="evidence/s4_probe/protocol_B/{method}/last", seed=0,
                              mosaics=survey["batch"]*survey["batches"], raw_tiny=n, hits=hits,
@@ -739,7 +739,7 @@ def time_comparison():
     lo, hi = ax.patches[:2]
     xs, ys = bracket.get_data()
     gap = (ax.transData.transform((xs[1], ys[1]))[1]-hi.get_window_extent().y1)*25.4/fig.dpi
-    check(1.5<=gap<=2 and np.array_equal(xs, [lo.get_width()]*2+[hi.get_width()]*2)
+    check(math.isclose(gap, 1.55) and np.array_equal(xs, [lo.get_width()]*2+[hi.get_width()]*2)
           and ax.texts[-1].get_position()[0] == (xs[1]+xs[2])/2, "F6 bracket placement")
     data.update(bracket_gap_mm=round(gap, 6), bracket_endpoints_h=[float(xs[1]), float(xs[2])])
     return (fig, spec), data

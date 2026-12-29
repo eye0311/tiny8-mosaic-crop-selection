@@ -65,7 +65,7 @@ The original folder is `analysis/stage4_seadronessee_20261221/`.
 | `paper/scripts/build_main_tables_v2.py`, `paper/scripts/build_appendices_v2.py` | `visualization/_main.py` and `visualization/_supplement.py` |
 | `paper/scripts/build_tables_appendices_v3.py` | `visualization/build_tables.py` and `visualization/build_appendices.py` |
 | `paper/scripts/build_manuscript_elsarticle_v2.py`, lines 79–94 | Display-name normalization at the end of `build_appendices.py` |
-| `paper/scripts/build_figures_v3.py`, `paper/figures_v3/figures_v3_audit.json` | `visualization/build_figures.py`, `visualization/build_photo_figures.py` and `evidence/qualitative_examples.json` |
+| `paper/scripts/build_figures_v4.py`, `paper/figures_v4/figures_v4_audit.json` | `visualization/build_figures.py`, `visualization/build_photo_figures.py` and `evidence/qualitative_examples.json` |
 | `paper/scripts/palette_v4.py`, `paper/scripts/palette_v3.py` | `visualization/palette.py` |
 | `paper/scripts/build_graphical_abstract.py` | `visualization/build_graphical_abstract.py` with a separate physical-size audit |
 | Original MIT style code | Unmodified `visualization/nature_style.py`, credited in [third-party notices](../THIRD_PARTY_NOTICES.md) |
