@@ -1,6 +1,8 @@
 # VisDrone evaluation
 
-The paper's one-time test-dev evaluation is closed. These tools support independent work on your own data and weights. To inspect the published results offline, use the evidence manifest. We distribute no weights, annotations or prediction files.
+The paper's one-time test-dev evaluation is closed. Size and distribution constraints prevent us from bundling the 23 VisDrone checkpoints and 46 per-image prediction exports (two scales per checkpoint). The [redacted frozen manifest](../evidence/REDACTION.md) contains 80,861 numeric and Boolean values for checking aggregate results, tables and quantitative figures offline.
+
+To retrain and recompute metrics end to end on [VisDrone-DET](https://github.com/VisDrone/VisDrone-Dataset), supply the images, annotations and pretrained weights, then follow the [training guide](../docs/reproduction.md) and the evaluation steps below. For [SeaDronesSee-OD v2](https://seadronessee.cs.uni-tuebingen.de/), follow the separate [maritime workflow](../seadronessee/README.md).
 
 ## Inputs and commands
 

@@ -16,7 +16,7 @@ The first command compares 50 actual augmented samples per scale before replayin
 Inspect each interface with `python -m diagnostics.MODULE --help`. Only run these probes with your own local checkpoints in a separate experiment.
 
 * `assignment_probe` requires the explicit `--run-gpu-probe` flag. Its first protocol performs SGD on disposable model copies, with five warm-up and twenty measurement steps. Its second protocol compares initialization and seed-zero final checkpoints on 50 batches without updates. Use a VisDrone YAML with the training root and no test split.
-* `inference_cost` runs one validation benchmark per call. For e16 seed zero use all four modes, for e01 seed zero use `full_960` and `tile_2x480`. Measure each at the default evaluation point and again at `--conf 0.25 --max-det 300`. Compare fused FP16 timings only on matching hardware.
+* `inference_cost` runs one validation benchmark per call. For the preliminary 960/640 loading comparison in Table A.7, use the seed-zero checkpoints. Run all four modes for 960 loading and only `full_960` and `tile_2x480` for 640 loading. Measure each at the default evaluation point and again at `--conf 0.25 --max-det 300`. Compare fused FP16 timings only on matching hardware.
 * `sahi_control` requires A and Tiny8 seed-zero last checkpoints, 548 validation images and the official validation text annotation directory. It merges full and sliced views with class-aware NMS. The frozen validation anchor is 13,503 false positives.
 
 ## Source mapping

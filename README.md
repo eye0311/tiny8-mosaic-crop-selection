@@ -9,7 +9,9 @@ Can a detector trained on 640-pixel inputs recover supervision for very small ob
 
 ## 2. What is included
 
-The [public evidence](evidence/REDACTION.md) contains 34 frozen source records, aggregate results and uncertainty estimates. The repository includes training patches, assessment code, replay diagnostics, and scripts for the figures and tables. Datasets, model weights, full prediction exports and paper sources are excluded.
+The [redacted frozen manifest](evidence/REDACTION.md) preserves 80,861 numeric and Boolean values from 34 source records for offline checks of aggregate results, uncertainty estimates, tables and quantitative figures. The repository includes training patches, evaluation code, replay diagnostics, and scripts for the figures and tables. We omit the 23 VisDrone checkpoints and 46 per-image prediction exports because of their size and distribution constraints.
+
+To retrain models and recompute metrics end to end, use the included training and evaluation scripts with the specified pretrained weights and local data from [VisDrone-DET](https://github.com/VisDrone/VisDrone-Dataset) or [SeaDronesSee-OD v2](https://seadronessee.cs.uni-tuebingen.de/). Datasets, model weights and paper sources are not included.
 
 ## 3. Environment
 
