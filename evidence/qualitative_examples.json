@@ -1,0 +1,836 @@
+{
+  "F2": {
+    "sample_zero_based": 5327,
+    "image_indices_zero_based": [
+      1037,
+      1786,
+      2070,
+      2516
+    ],
+    "center_xy": [
+      462,
+      814
+    ],
+    "scale": 1.451769323065058,
+    "windows": [
+      0,
+      4,
+      2
+    ],
+    "shifts": [
+      [
+        326.083926796498,
+        347.97953656477995
+      ],
+      [
+        749.9396314101032,
+        841.770055056603
+      ],
+      [
+        862.8299672949556,
+        44.75770189257224
+      ],
+      [
+        289.8233196981612,
+        -51.06376177652163
+      ],
+      [
+        138.85219160184937,
+        -49.68328006415311
+      ],
+      [
+        357.80508432018576,
+        -277.09501686669387
+      ],
+      [
+        756.3627360954827,
+        102.9348873691905
+      ],
+      [
+        -274.5758945439641,
+        582.2510095405286
+      ]
+    ],
+    "origins": [
+      [
+        415.38861603616397,
+        400.30660639345774
+      ],
+      [
+        544.3565784585794,
+        674.2225718415768
+      ],
+      [
+        45.67008465204242,
+        609.1702391889064
+      ]
+    ],
+    "side": 440.8413768594102,
+    "counts_all": [
+      5,
+      3,
+      38,
+      47,
+      80,
+      64,
+      37,
+      14
+    ],
+    "counts_tiny": [
+      0,
+      0,
+      27,
+      0,
+      0,
+      0,
+      26,
+      0
+    ],
+    "overlap_max": 0.2678774215839443,
+    "slots": [
+      [
+        -498,
+        274,
+        960,
+        540
+      ],
+      [
+        462,
+        94,
+        960,
+        720
+      ],
+      [
+        -498,
+        814,
+        960,
+        720
+      ],
+      [
+        462,
+        814,
+        960,
+        541
+      ]
+    ],
+    "seed": 20261219,
+    "worker_seed": 0,
+    "permutation_seed": 6148914691236517205,
+    "selected_gain": 27,
+    "stitched": 267,
+    "stitched_tiny": 33,
+    "sources": [
+      {
+        "image": "0000325_03801_d_0000681",
+        "image_sha256": "65254cbb0206557c988f380316456b0db86dcd119a3ef2470c6d2dd5afddc07a",
+        "label_sha256": "16bd818bee15a15abbd59da5e23e3b7fcdef8b1cb0cbf3730e2313f9ff62022b"
+      },
+      {
+        "image": "9999942_00000_d_0000126",
+        "image_sha256": "71165982949c2df00c214fea7048ae37de2daf9b47f42f457492bcda6adcd22f",
+        "label_sha256": "750f009e74f36c28a15b65ff1c3bb5bb7487971a3c3ba602a5f0d378565c0114"
+      },
+      {
+        "image": "9999945_00000_d_0000048",
+        "image_sha256": "c4a6fabbfd20b62ce95acf327b413dd0818577635cb09c6b7fa5d215475f0017",
+        "label_sha256": "3b129d07995c84baaa69ca494127ab700f2031b2f88bdf64c90412855d1b3637"
+      },
+      {
+        "image": "9999951_00000_d_0000184",
+        "image_sha256": "762e24b542bcdd81bb2397eb388159a80c0335a6d53b7b7d2f1695010ca60e7e",
+        "label_sha256": "a714fb174d7d092290e226b285266f104bdd74ceca205b96f824d90c6cfce8ef"
+      }
+    ],
+    "search": "All 6471 standalone training replay samples. Four distinct images and three distinct windows inside the canvas, pairwise intersection at most 45% of a window. Maximize Tiny8 tiny gain over the better control, then All8 total gain over Tiny8, then earliest sample."
+  },
+  "F7": {
+    "selection": {
+      "pool": 1740,
+      "eligible": 815,
+      "loss_count": 387,
+      "filter": "400 px, stride 100 plus final edge. 8-24 fully contained tiny GT. Nonzero delta. Discordant GT at least 16 px inside, no mutual positive-area overlap.",
+      "order": "Ascending Tiny8 minus C, then descending discordant and tiny counts, image ID, y, x.",
+      "top_loss_windows": [
+        {
+          "rank": 1,
+          "image": "0000129_02411_d_0000138",
+          "xyxy": [
+            800,
+            300,
+            1200,
+            700
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 22
+        },
+        {
+          "rank": 2,
+          "image": "0000153_01601_d_0000001",
+          "xyxy": [
+            300,
+            0,
+            700,
+            400
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 20
+        },
+        {
+          "rank": 3,
+          "image": "0000153_01601_d_0000001",
+          "xyxy": [
+            400,
+            0,
+            800,
+            400
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 20
+        },
+        {
+          "rank": 4,
+          "image": "0000153_01601_d_0000001",
+          "xyxy": [
+            300,
+            100,
+            700,
+            500
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 20
+        },
+        {
+          "rank": 5,
+          "image": "0000153_01601_d_0000001",
+          "xyxy": [
+            400,
+            100,
+            800,
+            500
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 20
+        },
+        {
+          "rank": 6,
+          "image": "0000153_01601_d_0000001",
+          "xyxy": [
+            300,
+            140,
+            700,
+            540
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 20
+        },
+        {
+          "rank": 7,
+          "image": "0000153_01601_d_0000001",
+          "xyxy": [
+            400,
+            140,
+            800,
+            540
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 20
+        },
+        {
+          "rank": 8,
+          "image": "0000001_05999_d_0000011",
+          "xyxy": [
+            900,
+            0,
+            1300,
+            400
+          ],
+          "delta": -4,
+          "changed": 4,
+          "n": 14
+        }
+      ],
+      "selected_rank": 8,
+      "choice": "Post hoc visual choice among tied -4 windows. Rank 1 was the excluded market. Ranks 2-7 share one road image with a borderline exact 0.5 IoU before epsilon. Rank 8 has distinct pedestrians in a paved plaza and no such tie."
+    },
+    "validation": {
+      "C": {
+        "threshold": 0.244384765625,
+        "fp": 13456,
+        "tp": 24796,
+        "tiny_tp": 1843,
+        "jsonl_sha256": "8f8ffdc09ecac2ac014024baaffd147ec9a7f11b8295b903658fa0ce316b33c8"
+      },
+      "Full960": {
+        "threshold": 0.2371826171875,
+        "fp": 13409,
+        "tp": 25038,
+        "tiny_tp": 1805,
+        "jsonl_sha256": "12333e252e699c0f831c8c6537b5d8f06ff0b19c047e417e5170dafe2847355e"
+      },
+      "All8": {
+        "threshold": 0.250244140625,
+        "fp": 13454,
+        "tp": 25124,
+        "tiny_tp": 1930,
+        "jsonl_sha256": "d5dc35e684bdc896f54cafe5a563fb64bc5f2bf5f176de025060119fb4f35c60"
+      },
+      "Tiny8": {
+        "threshold": 0.245849609375,
+        "fp": 13481,
+        "tp": 25109,
+        "tiny_tp": 1938,
+        "jsonl_sha256": "5b2352f51a2444d57ab93725d111378faf888b74a8976ead0f3c40c25a31ab6a"
+      }
+    },
+    "scenes": [
+      {
+        "image": "0000295_02900_d_0000034",
+        "sha256": "7602ae661a63950f9d8593f9cb2eab08617671c2749c2caf8de8d40351354d6c",
+        "roi_xyxy": [
+          400,
+          0,
+          800,
+          400
+        ],
+        "n": 23,
+        "C": 7,
+        "Tiny8": 11,
+        "delta": 4,
+        "gained": [
+          121,
+          122,
+          125,
+          148,
+          154
+        ],
+        "lost": [
+          146
+        ],
+        "targets": [
+          {
+            "id": 112,
+            "cls": "motor",
+            "xyxy": [
+              343,
+              378,
+              350,
+              395
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 118,
+            "cls": "car",
+            "xyxy": [
+              239,
+              176,
+              245,
+              183
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 121,
+            "cls": "car",
+            "xyxy": [
+              260,
+              170,
+              268,
+              180
+            ],
+            "C": false,
+            "Tiny8": true
+          },
+          {
+            "id": 122,
+            "cls": "car",
+            "xyxy": [
+              253,
+              171,
+              259,
+              177
+            ],
+            "C": false,
+            "Tiny8": true
+          },
+          {
+            "id": 123,
+            "cls": "car",
+            "xyxy": [
+              244,
+              172,
+              253,
+              180
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 124,
+            "cls": "van",
+            "xyxy": [
+              229,
+              152,
+              235,
+              159
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 125,
+            "cls": "car",
+            "xyxy": [
+              213,
+              150,
+              217,
+              156
+            ],
+            "C": false,
+            "Tiny8": true
+          },
+          {
+            "id": 126,
+            "cls": "car",
+            "xyxy": [
+              180,
+              151,
+              185,
+              156
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 127,
+            "cls": "car",
+            "xyxy": [
+              186,
+              149,
+              192,
+              156
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 128,
+            "cls": "car",
+            "xyxy": [
+              193,
+              149,
+              200,
+              154
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 129,
+            "cls": "car",
+            "xyxy": [
+              195,
+              165,
+              202,
+              172
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 130,
+            "cls": "car",
+            "xyxy": [
+              204,
+              168,
+              211,
+              175
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 131,
+            "cls": "car",
+            "xyxy": [
+              205,
+              157,
+              212,
+              163
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 132,
+            "cls": "car",
+            "xyxy": [
+              201,
+              152,
+              207,
+              158
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 133,
+            "cls": "car",
+            "xyxy": [
+              194,
+              155,
+              199,
+              161
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 134,
+            "cls": "car",
+            "xyxy": [
+              194,
+              159,
+              203,
+              167
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 135,
+            "cls": "car",
+            "xyxy": [
+              170,
+              165,
+              177,
+              173
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 137,
+            "cls": "car",
+            "xyxy": [
+              179,
+              174,
+              186,
+              182
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 146,
+            "cls": "car",
+            "xyxy": [
+              127,
+              191,
+              136,
+              199
+            ],
+            "C": true,
+            "Tiny8": false
+          },
+          {
+            "id": 148,
+            "cls": "car",
+            "xyxy": [
+              161,
+              186,
+              170,
+              193
+            ],
+            "C": false,
+            "Tiny8": true
+          },
+          {
+            "id": 150,
+            "cls": "car",
+            "xyxy": [
+              161,
+              194,
+              174,
+              202
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 153,
+            "cls": "car",
+            "xyxy": [
+              151,
+              202,
+              161,
+              209
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 154,
+            "cls": "car",
+            "xyxy": [
+              149,
+              206,
+              161,
+              214
+            ],
+            "C": false,
+            "Tiny8": true
+          }
+        ],
+        "context_xyxy": [
+          217,
+          0,
+          982,
+          765
+        ]
+      },
+      {
+        "image": "0000001_05999_d_0000011",
+        "sha256": "26cad57325bfedce8cf0ab69fa05992e2089d60e34f768d524c9cd2f4948ffd2",
+        "roi_xyxy": [
+          900,
+          0,
+          1300,
+          400
+        ],
+        "n": 14,
+        "C": 10,
+        "Tiny8": 6,
+        "delta": -4,
+        "gained": [],
+        "lost": [
+          1,
+          3,
+          4,
+          105
+        ],
+        "targets": [
+          {
+            "id": 1,
+            "cls": "pedestrian",
+            "xyxy": [
+              126,
+              16,
+              135,
+              40
+            ],
+            "C": true,
+            "Tiny8": false
+          },
+          {
+            "id": 2,
+            "cls": "pedestrian",
+            "xyxy": [
+              57,
+              30,
+              67,
+              52
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 3,
+            "cls": "pedestrian",
+            "xyxy": [
+              91,
+              50,
+              99,
+              74
+            ],
+            "C": true,
+            "Tiny8": false
+          },
+          {
+            "id": 4,
+            "cls": "pedestrian",
+            "xyxy": [
+              63,
+              66,
+              72,
+              90
+            ],
+            "C": true,
+            "Tiny8": false
+          },
+          {
+            "id": 86,
+            "cls": "pedestrian",
+            "xyxy": [
+              382,
+              129,
+              390,
+              154
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 88,
+            "cls": "pedestrian",
+            "xyxy": [
+              305,
+              135,
+              314,
+              162
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 90,
+            "cls": "people",
+            "xyxy": [
+              267,
+              148,
+              279,
+              171
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 92,
+            "cls": "people",
+            "xyxy": [
+              222,
+              131,
+              233,
+              153
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 105,
+            "cls": "motor",
+            "xyxy": [
+              115,
+              75,
+              127,
+              93
+            ],
+            "C": true,
+            "Tiny8": false
+          },
+          {
+            "id": 107,
+            "cls": "pedestrian",
+            "xyxy": [
+              169,
+              69,
+              176,
+              91
+            ],
+            "C": false,
+            "Tiny8": false
+          },
+          {
+            "id": 108,
+            "cls": "pedestrian",
+            "xyxy": [
+              186,
+              83,
+              193,
+              109
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 110,
+            "cls": "pedestrian",
+            "xyxy": [
+              159,
+              95,
+              166,
+              122
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 112,
+            "cls": "pedestrian",
+            "xyxy": [
+              181,
+              105,
+              190,
+              133
+            ],
+            "C": true,
+            "Tiny8": true
+          },
+          {
+            "id": 113,
+            "cls": "pedestrian",
+            "xyxy": [
+              188,
+              108,
+              197,
+              134
+            ],
+            "C": true,
+            "Tiny8": true
+          }
+        ],
+        "context_xyxy": [
+          560,
+          0,
+          1640,
+          1080
+        ],
+        "example": {
+          "gt_index": 4,
+          "C": {
+            "box": [
+              965.0,
+              69.375,
+              973.0,
+              93.125
+            ],
+            "score": 0.437744140625,
+            "iou": 0.5518394648808339,
+            "rank": 64
+          },
+          "Tiny8": {
+            "box": [
+              966.0,
+              68.75,
+              974.0,
+              92.625
+            ],
+            "score": 0.352294921875,
+            "rank": 88,
+            "cls": "pedestrian",
+            "iou": 0.4561717352398706
+          }
+        }
+      }
+    ],
+    "seed": "s0",
+    "input": 960,
+    "matching": "Top 300 in export order, score >= frozen method threshold. Greedy same-class IoU >= 0.5.",
+    "image_count": 548,
+    "top_k": 300,
+    "iou_threshold": 0.5,
+    "fp_anchor": 13503,
+    "gt_index": "zero-based",
+    "outcome_selected": true,
+    "coordinates": "Original image ROI, target xyxy in crop pixels. Predictions in full image pixels."
+  }
+}

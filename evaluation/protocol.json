@@ -1,0 +1,610 @@
+{
+  "id": "stage5_testdev_blind_20261224",
+  "status": "ARCHIVED_COMPLETED",
+  "weights": [
+    {
+      "group": "P2_s0",
+      "method": "A",
+      "run": "stage2_A_640_s0",
+      "weight": "runs/detect/stage2_A_640_s0/weights/last.pt",
+      "sha256": "dc507e555930e4cadcbc322ec9cb4c638d283e156234d96ff3e32772c2924d67",
+      "val_provenance": [
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_A_s0_last_960/stage2_A_s0_last_960_metrics.json",
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_A_s0_last_640/stage2_A_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "B",
+      "run": "stage2_B_interp960_s0",
+      "weight": "runs/detect/stage2_B_interp960_s0/weights/last.pt",
+      "sha256": "eb1cc2d896ae01496a1cd45a3c293cfa5e6c4eaf281bfa54713a86911a84f316",
+      "val_provenance": [
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_B_s0_last_960/stage2_B_s0_last_960_metrics.json",
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_B_s0_last_640/stage2_B_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "C",
+      "run": "stage2_C_orig960_s0",
+      "weight": "runs/detect/stage2_C_orig960_s0/weights/last.pt",
+      "sha256": "4f19b9da327138a77698c22e931f0c4d1ca908083e8dabe40a2b0c09a29d15ef",
+      "val_provenance": [
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_C_s0_last_960/stage2_C_s0_last_960_metrics.json",
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_C_s0_last_640/stage2_C_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "Rand8",
+      "run": "stage3_M2_Rand8_s0",
+      "weight": "runs/detect/stage3_M2_Rand8_s0/weights/last.pt",
+      "sha256": "58b0becb24b140a5e2385987d4c9facb07a1d4373f7cc01bb82638bbd79480af",
+      "val_provenance": [
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Rand8_s0_last_960/stage3_M2_Rand8_s0_last_960_metrics.json",
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Rand8_s0_last_640/stage3_M2_Rand8_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "All8",
+      "run": "stage3_M2_All8_s0",
+      "weight": "runs/detect/stage3_M2_All8_s0/weights/last.pt",
+      "sha256": "de996c34d23b67e22d1c71a65201516d0436368009bd55aa0be4f3159cc2547e",
+      "val_provenance": [
+        "analysis/stage3_m2_all8_20261220/exports/stage3_M2_All8_s0_last_960/stage3_M2_All8_s0_last_960_metrics.json",
+        "analysis/stage3_m2_all8_20261220/exports/stage3_M2_All8_s0_last_640/stage3_M2_All8_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "Tiny8",
+      "run": "stage3_M2_Tiny8_s0",
+      "weight": "runs/detect/stage3_M2_Tiny8_s0/weights/last.pt",
+      "sha256": "2c51b8f8694612b2fecd0347dc1c72c3237c2c22b736c888f8b4560357b23b3a",
+      "val_provenance": [
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Tiny8_s0_last_960/stage3_M2_Tiny8_s0_last_960_metrics.json",
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Tiny8_s0_last_640/stage3_M2_Tiny8_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "Full960",
+      "run": "stage4_full960_b4_s0",
+      "weight": "runs/detect/stage4_full960_b4_s0/weights/last.pt",
+      "sha256": "86ee0cda87f2d458f2ea80193450d80fa320114c9cecd5600fe740e943fd5975",
+      "val_provenance": [
+        "analysis/stage4_full960_20261220/exports/stage4_full960_b4_s0_last_960/stage4_full960_b4_s0_last_960_metrics.json",
+        "analysis/stage4_full960_20261220/exports/stage4_full960_b4_s0_last_640/stage4_full960_b4_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "Select",
+      "run": "stage4_p0_select_mosaic_s0",
+      "weight": "runs/detect/stage4_p0_select_mosaic_s0/weights/last.pt",
+      "sha256": "beb7cf1fb86bde00076fe51634fc0a4ccae57801f261ac80453d19b3e9e178b3",
+      "val_provenance": [
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_select_mosaic_s0_last_960/stage4_p0_select_mosaic_s0_last_960_metrics.json",
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_select_mosaic_s0_last_640/stage4_p0_select_mosaic_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "Kim",
+      "run": "stage4_p0_kim_sam_s0",
+      "weight": "runs/detect/stage4_p0_kim_sam_s0/weights/last.pt",
+      "sha256": "9659a33bee10a9ca71e654a30b0620541d4e38e7c71d50833b50f1a2ab18548f",
+      "val_provenance": [
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_kim_sam_s0_last_960/stage4_p0_kim_sam_s0_last_960_metrics.json",
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_kim_sam_s0_last_640/stage4_p0_kim_sam_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s0",
+      "method": "MultiScale",
+      "run": "stage4_p0_multiscale_s0",
+      "weight": "runs/detect/stage4_p0_multiscale_s0/weights/last.pt",
+      "sha256": "4f359da3a2ae46e82c4906c234fc0c81baf136a2e100152266585a52f4bcb030",
+      "val_provenance": [
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_multiscale_s0_last_960/stage4_p0_multiscale_s0_last_960_metrics.json",
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_multiscale_s0_last_640/stage4_p0_multiscale_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "A",
+      "run": "stage2_A_640_s1",
+      "weight": "runs/detect/stage2_A_640_s1/weights/last.pt",
+      "sha256": "75468a94cd17f3388c43ad6698962bc51c05c0a435674a057f5a5330a15ce101",
+      "val_provenance": [
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_A_s1_last_960/stage2_A_s1_last_960_metrics.json",
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_A_s1_last_640/stage2_A_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "B",
+      "run": "stage2_B_interp960_s1",
+      "weight": "runs/detect/stage2_B_interp960_s1/weights/last.pt",
+      "sha256": "ab89f5775c8240de3900bf621a3519feb5a559b0236c28c388a006314ee00d59",
+      "val_provenance": [
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_B_s1_last_960/stage2_B_s1_last_960_metrics.json",
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_B_s1_last_640/stage2_B_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "C",
+      "run": "stage2_C_orig960_s1",
+      "weight": "runs/detect/stage2_C_orig960_s1/weights/last.pt",
+      "sha256": "d92467b1c3aaf9ed39793f1a7a71d6f4f8f59b5699da21cf9812ad4c4146d8ec",
+      "val_provenance": [
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_C_s1_last_960/stage2_C_s1_last_960_metrics.json",
+        "analysis/stage2_abc_mechanism_20261219/exports/stage2_C_s1_last_640/stage2_C_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "Rand8",
+      "run": "stage3_M2_Rand8_s1",
+      "weight": "runs/detect/stage3_M2_Rand8_s1/weights/last.pt",
+      "sha256": "472842338d53ec71eca430a88da671d3a0401b8fe87a6fe7b3620051d40ef49c",
+      "val_provenance": [
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Rand8_s1_last_960/stage3_M2_Rand8_s1_last_960_metrics.json",
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Rand8_s1_last_640/stage3_M2_Rand8_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "All8",
+      "run": "stage3_M2_All8_s1",
+      "weight": "runs/detect/stage3_M2_All8_s1/weights/last.pt",
+      "sha256": "a3a367d33cc447c7d1d3df373443ac202789bc474cf5ad56e90e0ba7ef55bf78",
+      "val_provenance": [
+        "analysis/stage3_m2_all8_20261220/exports/stage3_M2_All8_s1_last_960/stage3_M2_All8_s1_last_960_metrics.json",
+        "analysis/stage3_m2_all8_20261220/exports/stage3_M2_All8_s1_last_640/stage3_M2_All8_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "Tiny8",
+      "run": "stage3_M2_Tiny8_s1",
+      "weight": "runs/detect/stage3_M2_Tiny8_s1/weights/last.pt",
+      "sha256": "51433aadb79532c53281f94b64d91d54d072cc2b3161992b16c5d04cd7beb7fc",
+      "val_provenance": [
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Tiny8_s1_last_960/stage3_M2_Tiny8_s1_last_960_metrics.json",
+        "analysis/stage3_m2_tinycrop_20261220/exports/stage3_M2_Tiny8_s1_last_640/stage3_M2_Tiny8_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "Full960",
+      "run": "stage4_full960_b4_s1",
+      "weight": "runs/detect/stage4_full960_b4_s1/weights/last.pt",
+      "sha256": "14cc3e414f5748212a5f7c854c5363b37c278dea5146767a88df803adc0d950b",
+      "val_provenance": [
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_full960_b4_s1_last_960/stage4_full960_b4_s1_last_960_metrics.json",
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_full960_b4_s1_last_640/stage4_full960_b4_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "Select",
+      "run": "stage4_p0_select_mosaic_s1",
+      "weight": "runs/detect/stage4_p0_select_mosaic_s1/weights/last.pt",
+      "sha256": "47db8072980e8500a86bef9e703a2e774e07caff0d0a35c6883c0e93d18d1c66",
+      "val_provenance": [
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_select_mosaic_s1_last_960/stage4_p0_select_mosaic_s1_last_960_metrics.json",
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_select_mosaic_s1_last_640/stage4_p0_select_mosaic_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "Kim",
+      "run": "stage4_p0_kim_sam_s1",
+      "weight": "runs/detect/stage4_p0_kim_sam_s1/weights/last.pt",
+      "sha256": "f431fef5b85b5414a0e7764e4249a63728c2e962ff3cde04a96b1cb3cd6a88f6",
+      "val_provenance": [
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_kim_sam_s1_last_960/stage4_p0_kim_sam_s1_last_960_metrics.json",
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_kim_sam_s1_last_640/stage4_p0_kim_sam_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "P2_s1",
+      "method": "MultiScale",
+      "run": "stage4_p0_multiscale_s1",
+      "weight": "runs/detect/stage4_p0_multiscale_s1/weights/last.pt",
+      "sha256": "e40cc84c470766172863b40f923a160f3c1c1df3161148d356b97ed034cf367b",
+      "val_provenance": [
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_multiscale_s1_last_960/stage4_p0_multiscale_s1_last_960_metrics.json",
+        "analysis/stage4_p0_wave2_20261221/exports/stage4_p0_multiscale_s1_last_640/stage4_p0_multiscale_s1_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "nop2_s0",
+      "method": "A",
+      "run": "stage4_nop2_A_640_s0",
+      "weight": "runs/detect/stage4_nop2_A_640_s0/weights/last.pt",
+      "sha256": "85cd97bfd4b2a35615a243ce29f8b2c777a9452f0afc23f33a19c3f249ae311d",
+      "val_provenance": [
+        "analysis/stage4_nop2_yolo11s_20261220/exports/stage4_nop2_A_640_s0_last_960/stage4_nop2_A_640_s0_last_960_metrics.json",
+        "analysis/stage4_nop2_yolo11s_20261220/exports/stage4_nop2_A_640_s0_last_640/stage4_nop2_A_640_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "nop2_s0",
+      "method": "C",
+      "run": "stage4_nop2_C_orig960_s0",
+      "weight": "runs/detect/stage4_nop2_C_orig960_s0/weights/last.pt",
+      "sha256": "d3d9bfc4853323d961a1ef3ba62586c74a93a374f8137cab7dff5fa12f3a66b2",
+      "val_provenance": [
+        "analysis/stage4_nop2_yolo11s_20261220/exports/stage4_nop2_C_orig960_s0_last_960/stage4_nop2_C_orig960_s0_last_960_metrics.json",
+        "analysis/stage4_nop2_yolo11s_20261220/exports/stage4_nop2_C_orig960_s0_last_640/stage4_nop2_C_orig960_s0_last_640_metrics.json"
+      ]
+    },
+    {
+      "group": "nop2_s0",
+      "method": "Tiny8",
+      "run": "stage4_nop2_M2_Tiny8_s0",
+      "weight": "runs/detect/stage4_nop2_M2_Tiny8_s0/weights/last.pt",
+      "sha256": "83442450138cb0d425b1e047fad5ab866cf2d20027d20bd7006c64f7d163743b",
+      "val_provenance": [
+        "analysis/stage4_nop2_yolo11s_20261220/exports/stage4_nop2_M2_Tiny8_s0_last_960/stage4_nop2_M2_Tiny8_s0_last_960_metrics.json",
+        "analysis/stage4_nop2_yolo11s_20261220/exports/stage4_nop2_M2_Tiny8_s0_last_640/stage4_nop2_M2_Tiny8_s0_last_640_metrics.json"
+      ]
+    }
+  ],
+  "aliases": {
+    "stage4_nop2_Tiny8_s0": "stage4_nop2_M2_Tiny8_s0"
+  },
+  "labels": {
+    "Full960": "Full-960 b4",
+    "Select": "Select-Mosaic",
+    "Kim": "Kim-SAM adapted augmentation-only",
+    "MultiScale": "native Multi-Scale b4"
+  },
+  "excluded": [
+    "best.pt",
+    "Tiny4",
+    "Tiny16",
+    "Tiny8_tau8",
+    "nop2_B",
+    "SDS",
+    "SAHI-style"
+  ],
+  "scales": [
+    960,
+    640
+  ],
+  "export": {
+    "batch": 1,
+    "rect": true,
+    "half": true,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 1000,
+    "workers": 4,
+    "device": "0",
+    "augment": false,
+    "agnostic_nms": false
+  },
+  "native": {
+    "cap": 300,
+    "metrics": [
+      "AP960",
+      "AP50@960",
+      "AP640",
+      "AP50@640"
+    ],
+    "AP": "0.50:0.05:0.95"
+  },
+  "coco": {
+    "cap": 300,
+    "scales": [
+      960,
+      640
+    ],
+    "order": [
+      "AP50",
+      "AP50-95"
+    ],
+    "bins": [
+      "≤4",
+      "(4,8]",
+      "≤8",
+      "(8,24]",
+      ">24",
+      "All"
+    ],
+    "s_ref": "min(w,h)*640/max(W,H)"
+  },
+  "froc": {
+    "scale": 960,
+    "cap": 300,
+    "anchor": "A of same group @ 960, score >= 0.25",
+    "iou": 0.5,
+    "factors": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "bins": [
+      "≤4",
+      "(4,8]",
+      "≤8",
+      ">24",
+      "All"
+    ],
+    "ties": "whole score groups",
+    "descriptive_fppi": [
+      1,
+      2,
+      5,
+      10
+    ]
+  },
+  "ece": {
+    "descriptive": true,
+    "scale": 960,
+    "cap": 300,
+    "score_min": 0.1,
+    "bin_width": 0.1,
+    "include_FP": true,
+    "subsets": [
+      "all",
+      "tiny_pred <=4"
+    ]
+  },
+  "raw_annotations": "VisDrone2019-DET-test-dev/annotations",
+  "official": {
+    "scales": [
+      960,
+      640
+    ],
+    "protocol": "dropObjectsInIgr then top500",
+    "aggregates": [
+      "evalClass",
+      "macro10_AP"
+    ],
+    "missing": "UNAVAILABLE_NO_RAW_IGR"
+  },
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 20261219,
+    "generator": "numpy.default_rng",
+    "unit": "image",
+    "pairing": "shared replacement counts, resample anchors and thresholds",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "metrics": "4 native AP + 6 x 5 FROC recalls",
+    "recompute_anchor": true,
+    "CI": "pointwise 95%, no multiplicity correction",
+    "primary": "P2 Tiny8-C 1.00x ≤4 per seed"
+  },
+  "contrasts": {
+    "P2_s0": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "Tiny8",
+        "A"
+      ],
+      [
+        "Tiny8",
+        "C"
+      ],
+      [
+        "Tiny8",
+        "Rand8"
+      ],
+      [
+        "Tiny8",
+        "All8"
+      ],
+      [
+        "Tiny8",
+        "Full960"
+      ],
+      [
+        "Tiny8",
+        "Select"
+      ],
+      [
+        "Tiny8",
+        "Kim"
+      ],
+      [
+        "Tiny8",
+        "MultiScale"
+      ],
+      [
+        "All8",
+        "C"
+      ],
+      [
+        "Select",
+        "C"
+      ]
+    ],
+    "P2_s1": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "Tiny8",
+        "A"
+      ],
+      [
+        "Tiny8",
+        "C"
+      ],
+      [
+        "Tiny8",
+        "Rand8"
+      ],
+      [
+        "Tiny8",
+        "All8"
+      ],
+      [
+        "Tiny8",
+        "Full960"
+      ],
+      [
+        "Tiny8",
+        "Select"
+      ],
+      [
+        "Tiny8",
+        "Kim"
+      ],
+      [
+        "Tiny8",
+        "MultiScale"
+      ],
+      [
+        "All8",
+        "C"
+      ],
+      [
+        "Select",
+        "C"
+      ]
+    ],
+    "nop2_s0": [
+      [
+        "Tiny8",
+        "C"
+      ],
+      [
+        "Tiny8",
+        "A"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ]
+  },
+  "disclosure": [
+    "主检验在同一结构和种子内，比较 Tiny8−C 的 1× ≤4 召回。两个 P2 种子的区间下界均高于零才确认跨种子复现。任一种子点值不正即不复现一致方向，区间上界低于零时报告反向证据。其余为未定。",
+    "分别检查 Tiny8−Full960 的 AP640、六档 ≤4 召回及 Tiny8−Select 在 0.50–1.25× 的 ≤4、1.50–2.00× 的 >24 召回。只有相应全部逐点区间下界为正才保留整组优势。报告所有预算，不能用子区间代替全曲线。去 P2 独立披露 s0，不外推架构。",
+    "同步披露 AP960、AP50、COCO 分档、All8 与所有其他对照，保留负值、跨零、未定及不可用结果。不以跨零推断等效或非劣效。逐点区间仅覆盖图像抽样，不校正多重比较，也不代表训练方差。",
+    "每个预登记比较和两个种子的全部结果随正文或补充材料一次披露。仅描述 FPPI 与 ECE。不得按盲测换权重、调参、换阈值、删对照、增训或复测。技术失败保留原件，记录缺失和原因，不自动重启。"
+  ],
+  "artifacts": [
+    {
+      "path": "analysis/P2_SimAM_s1_diagnosis/analyze_s1_diagnosis.py",
+      "sha256": "4911090d9b2fd39f273d0097c14168d10af34ab995a17c1b03e17feaaebd139b"
+    },
+    {
+      "path": "analysis/P2_SimAM_s1_diagnosis/export_val_predictions.py",
+      "sha256": "603953885907824d3f3c47e95ee46d1b3b23195f4cacd19b5a33a5db0f846df1"
+    },
+    {
+      "path": "analysis/P2_next_step_20261106/analyze_scale_validation.py",
+      "sha256": "636297368917ebcabc01f124c62954da8d5b75869a9fec48c0b0bebaca1a8ba1"
+    },
+    {
+      "path": "analysis/P2_next_step_20261106/export_tile_equal_budget.py",
+      "sha256": "dfafbae67aae283f3c80a1e4ef6c8c6a6372f4f62e4624ce8bfc55569cc4e8e6"
+    },
+    {
+      "path": "analysis/stage1_tile_2x2_20261218/analyze_stage1_2x2.py",
+      "sha256": "a9c4cba0826fe18c569460e739c88bcc5f26e95f98c7a89af17c327319369be9"
+    },
+    {
+      "path": "analysis/stage2_abc_mechanism_20261219/analyze_stage2_abc.py",
+      "sha256": "389e69f0b63615ac95d2af6f431d2b2acfec078358e16a0b599fbc7333764e6a"
+    },
+    {
+      "path": "analysis/stage3_m2_tinycrop_20261220/analyze_stage3_m2.py",
+      "sha256": "946ab528ef71dc89d3e220fe8da0c9ed081e51a034dcf57d419bddf1e97ec9da"
+    },
+    {
+      "path": "analysis/stage4_nop2_yolo11s_20261220/analyze_stage4_nop2_s0.py",
+      "sha256": "88d1bddd4efcef5aa2d699dc5bfcb96c0d0e4dc3734bc1cca4695e189217e4e0"
+    },
+    {
+      "path": "analysis/stage4_nop2_yolo11s_20261220/nop2.py",
+      "sha256": "842d8cd5feeb9a2cafb187c7bb46d16d56e7d0fe7f562ea44599bd22a1484b14"
+    },
+    {
+      "path": "analysis/stage4_p0_cpu_prep_20261221/eval_p0_stat_closure.py",
+      "sha256": "01a6a37ecb41beb6695b7986b0fd7632206be17b9d8f812cbe8e2a12849db790"
+    },
+    {
+      "path": "analysis/stage4_p0_cpu_prep_20261221/sim_density_matched_gate.py",
+      "sha256": "343155650544320b722701046988588a3f9b22600bfd9f508b4bb516778d76b7"
+    },
+    {
+      "path": "analysis/stage4_p0_cpu_prep_20261221/sim_k_tau_sweep.py",
+      "sha256": "73c28704a4deb29cff462b6a15cb491a4a93c98d660acb1e100e93b1a440095b"
+    },
+    {
+      "path": "analysis/stage4_p0_wave2_20261221/wave2.py",
+      "sha256": "6d8f9e95719b7495b03a8e6d9d845ec213414e53dc398be4cfe43b04d4101cf4"
+    },
+    {
+      "path": "analysis/stage4_p0_wave2_20261221/wave2_metrics.py",
+      "sha256": "733f9687ff10e362a5e0f6e6f6b7467d21836ad5dbb87222649bc7de476cd792"
+    },
+    {
+      "path": "analysis/stage5_testdev_blind_20261224/VisDrone_testdev.yaml",
+      "sha256": "e640188ba5af040525f94440c9d221f5e45a34f1d14d5179f421ca67320d9af8"
+    },
+    {
+      "path": "analysis/stage5_testdev_blind_20261224/analyze_testdev_blind.py",
+      "sha256": "5ecf28006e1ccbe7422fe98e765df43379e05c863dc3113543c1995fcd11e182"
+    },
+    {
+      "path": "analysis/reference_metrics/Q3_maxdet.py",
+      "sha256": "3ae544e193d20c04e2dd53ebbce94a83a25fb8efa586a6eeecca8aeac8e0365b"
+    },
+    {
+      "path": "analysis/reference_metrics/common.py",
+      "sha256": "bfc96c320f74d692e92e0207ebe9f9d210d46e9d80d9e995409057a0453872a9"
+    }
+  ],
+  "gt_rule": "Use raw valid GT before ignore filtering if available, otherwise reconstruct native GT from the first export at original integer-pixel coordinates. Verify GT identities against every export. Missing raw annotations disable official metrics only. Strip trailing commas and require eight finite values per nonblank row. Keep official objects unchanged for ignore filtering. For native GT, drop nonpositive clipped boxes before exact class/xyxy deduplication. Verify all exports independently of row order (coordinate tolerance 0.02 px). Count removals separately for native GT and each export, retaining empty images.",
+  "once": "Once only. No retries, model or threshold changes.",
+  "group_order": [
+    "P2_s0",
+    "P2_s1",
+    "nop2_s0"
+  ],
+  "estimate": {
+    "reference_files": 46,
+    "reference_images": 548,
+    "planning_images_from_config_comment_only": 1610,
+    "validation_minutes": 39.24180224275552,
+    "forward_minutes": 7.337498255564253
+  },
+  "source_sha256": "6e54e340d051186e8b42635d1417430cdaa8d3fcbaf4bf07d4390eff7c4683dd"
+}

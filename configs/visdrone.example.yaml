@@ -1,0 +1,15 @@
+# Replace path with your local dataset root before training.
+path: datasets/visdrone
+train: images/train
+val: images/val
+names:
+- pedestrian
+- people
+- bicycle
+- car
+- van
+- truck
+- tricycle
+- awning-tricycle
+- bus
+- motor

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the study when using its methods and cite this repository when using its implementation."
+type: software
+title: "Tiny8 Mosaic crop selection"
+repository-code: "https://github.com/eye0311/tiny8-mosaic-crop-selection"
+license: AGPL-3.0-only
+authors:
+  - family-names: Deng
+    given-names: Zhekai
+    orcid: "https://orcid.org/0009-0005-4716-2642"
+  - family-names: Wang
+    given-names: Gaopeng
+preferred-citation:
+  type: unpublished
+  title: "Improving Tiny-Object Recall via Budgeted Mosaic Crop Selection in Aerial Detection"
+  authors:
+    - family-names: Deng
+      given-names: Zhekai
+      orcid: "https://orcid.org/0009-0005-4716-2642"
+    - family-names: Wang
+      given-names: Gaopeng

@@ -1,0 +1,7 @@
+-r requirements.txt
+# Install matching PyTorch wheels for your device first. The research setup
+# used CUDA 13.2 wheels. CPU wheels suffice for the smoke tests.
+torch==2.12.0
+torchvision==0.27.0
+opencv-python==4.10.0.84
+ultralytics==8.3.185
