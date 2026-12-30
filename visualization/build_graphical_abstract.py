@@ -1,28 +1,26 @@
 """Vector data graphic for the separate graphical abstract upload."""
-from statistics import mean
-
 import io
 import json
 import os
-from uuid import uuid4
+from statistics import mean
 
 os.environ["MPLBACKEND"] = "Agg"
+import numpy as np
 from PIL import Image
-from matplotlib.text import Text
+from matplotlib import pyplot as plt
+from matplotlib.font_manager import FontProperties, findfont
+from matplotlib.patches import Polygon, Rectangle
 from pypdf import PdfReader
 
 if __package__:
-    from . import nature_style as ns
+    from . import palette as p
     from .manifest import digest, load, parser, publish
-    from .palette import Abstract as pal
 else:
-    import nature_style as ns
+    import palette as p
     from manifest import digest, load, parser, publish
-    from palette import Abstract as pal
 
-from matplotlib import pyplot as plt
-from matplotlib.patches import Rectangle, Polygon
-from matplotlib.font_manager import findfont, FontProperties
+HAIR = "#D8E0E8"
+ZERO, GAP = 173.2, 1.3  # Time axis in mm, with a shared scale of 6 mm/h.
 
 
 def graphical_abstract(e, dpi):
@@ -46,6 +44,10 @@ def graphical_abstract(e, dpi):
     ap = {method: mean(test["models"][g][method][str(high)]["native"]["map5095"]
                        for g in groups) for method in test["models"][groups[0]]}
     duration = e["s4_val"]["ratios"]["mean"]["Tiny8"]["time_pct"]
+    hours = [mean(e["s4_val"]["models"][m][g.split("_")[1]]["h"] for g in groups)
+             for m in ("Tiny8", "Full960")]
+    gap = mean(test["models"][g]["Full960"][str(high)]["coco"][">24"][1]
+               - test["models"][g]["Tiny8"][str(high)]["coco"][">24"][1] for g in groups)
     batches = [probe["protocol_A"][m]["batch"] for m in ("Tiny8", "Full960")]
     for g in groups:
         ci = test["ci95"][g]
@@ -56,191 +58,206 @@ def graphical_abstract(e, dpi):
         density = ci["Tiny8-All8"][endpoint]
         if not density["low"] <= 0 <= density["high"]:
             raise ValueError("Check the density comparison")
+    if gap <= 0 or hours[0]/hours[1]*100 != duration:
+        raise ValueError("Check training time and large-object AP")
     if max(ap, key=ap.get) != "Rand8" or not c < a < tiny or not before < after:
         raise ValueError("Check abstract direction")
 
     width, height = 2656, 1062
-    w, h = width * 72 / dpi, height * 72 / dpi
-    fig = plt.figure(figsize=(width / dpi, height / dpi), dpi=dpi, facecolor="white")
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, w), ylim=(h, 0))
-    ax.axis("off")
+    w, h = width * 25.4 / dpi, height * 25.4 / dpi
     for weight in ("normal", "bold"):
         findfont(FontProperties(family="Arial", weight=weight), fallback_to_default=False)
-    ink, slate, rule = pal.INK, pal.MUTED, pal.RULE
-    native, green, blue = (pal.METHOD[m] for m in ("A", "C", "Tiny8"))
-    full = pal.METHOD["Full960"]
+    fig = plt.figure(figsize=(width / dpi, height / dpi), dpi=dpi, facecolor=p.WHITE)
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, w), ylim=(h, 0))
+    ax.axis("off")
 
-    def text(x, y, value, size=10.5, color=ink, bold=False, align="center"):
-        return ax.text(x, y, value, fontsize=size, fontfamily="Arial", color=color,
-                weight="bold" if bold else "normal", ha=align, va="center")
+    def text(x, y, label, size, color=p.INK, ha="center", bold=False):
+        return ax.text(x, y, label, fontsize=size, fontfamily="Arial", color=color, ha=ha, va="center", alpha=1.0,
+                       weight="bold" if bold else "normal", parse_math=False)
 
-    def rect(x, y, dx, dy, fill, edge="none", lw=.8):
-        return ax.add_patch(Rectangle((x, y), dx, dy, facecolor=fill, edgecolor=edge, linewidth=lw, alpha=1))
+    def rect(x, y, w, h, fill="none", edge="none", lw=0.8, **kw):
+        return ax.add_patch(Rectangle((x, y), w, h, fc=fill, ec=edge, lw=lw, alpha=1.0, **kw))
 
-    def arrow(x, end, y, color):
-        rect(x, y-.85, end-x-5, 1.7, color)
-        ax.add_patch(Polygon([(end-6, y-3.7), (end, y), (end-6, y+3.7)], color=color))
+    def line(xs, ys, color=HAIR, lw=0.5, **kw):
+        return ax.plot(xs, ys, color=color, lw=lw, alpha=1.0, solid_capstyle="butt", **kw)[0]
 
-    # Schematic windows, independent of any sampled photograph or benchmark instance.
-    def canvas(x, y, side):
-        for i, color in enumerate(pal.MOSAIC):
-            rect(x + i%2 * side/2, y + i//2 * side/2, side/2, side/2, color, "white", .5)
-        for u, v in ((.13, .14), (.13, .35), (.31, .35), (.56, .13), (.76, .27),
-                     (.26, .72), (.58, .57), (.73, .57), (.58, .74), (.73, .74)):
-            rect(x + u*side, y + v*side, side*.086, side*.108, "white", ink, .72)
+    def arrow(x, end, y, color=p.MUTED):
+        line([x, end-2], [y, y], color, 1)
+        ax.add_patch(Polygon([(end-2.2, y-1.2), (end, y), (end-2.2, y+1.2)],
+                             fc=color, ec="none", alpha=1.0))
 
-    # A continuous left-to-right visual path, with one shared trade-off strip.
-    left, mid, right = 96, 302, 524
-    rect(193, 11, .7, 195, rule)
-    rect(411, 11, .7, 195, rule)
-    for x in (193, 411):
-        rect(x-5, 63, 11, 15, "white")
-        arrow(x-6, x+7, 70, slate)
+    def mosaic(x, y, w, h, cx, cy, lw):
+        rect(x, y, w, h, p.WHITE)
+        rect(cx, y, x+w-cx, cy-y, p.GRID)
+        rect(x, cy, cx-x, y+h-cy, p.GRID)
+        line([cx, cx], [y, y+h], p.WHITE, 0.6, zorder=1)
+        line([x, x+w], [cy, cy], p.WHITE, 0.6, zorder=1)
+        rect(x, y, w, h, edge=p.OTHER, lw=lw)
 
-    text(left, 15, "Tiny coverage falls", 13.5, ink, True)
-    text(left, 34, f"Fixed {low} \u00d7 {low} input")
-    # A wider image footprint leaves fewer objects inside a crop of fixed size.
-    for x, load, label, color in [(51, low, "A", native), (141, high, "C", green)]:
-        scale = load/low
-        rect(x-31, 48, 62, 39, pal.PANEL)
-        for u, v in ((-14, -10), (-14, 9), (0, -4), (0, 6), (14, -8), (14, 10)):
-            cx, cy = x+u*scale, 67+v*scale
-            inside = abs(cx-x)+2*scale < 18 and abs(cy-67)+2.5*scale < 18
-            rect(cx-2*scale, cy-2.5*scale, 4*scale, 5*scale,
-                 "white", color if inside else pal.LOSS, 1)
-        rect(x-18, 49, 36, 36, "none", color, 1.45)
-        text(x, 97, f"{label} loads {load}", 10.5, color, True)
-    arrow(87, 105, 67, slate)
-    text(left, 119, "Tiny GTs with positives", 10.5, ink, True)
-    for y, tag, pct, color in [(141, "A", a, native), (163, "C", c, green)]:
-        text(17, y, tag, 11, color, True)
-        rect(29, y-4.6, 90*pct/a, 9.2, color)
-        text(181, y, f"{pct:.2f}%", 14, color, True, "right")
-    text(left, 185, f"{c-a:.2f} pp".replace("-", "\u2212"), 15, pal.LOSS, True)
-    text(left, 201, f"Probe of {n} Mosaics", 10, slate)
+    def targets(positions, w, h, color, lw):
+        for x, y in positions:
+            rect(x, y, w, h, p.WHITE, color, lw, zorder=4)
 
-    text(mid, 15, "Tiny8 at training time", 13.5, blue, True)
-    text(mid, 34, f"Score {budget} shifts on boxes in parallel")
-    canvas(209, 48, 40)
-    rect(209, 48, 40, 40, "none", blue, 1.6)
-    arrow(255, 271, 68, blue)
-    canvas(279, 46, 44)
-    for i in range(budget-1):
-        rect(280+(i*13 % 21), 47+(i*8 % 21), 22, 22, "none", slate, .55)
-    rect(300, 66, 22, 22, "none", blue, 1.9)
-    arrow(330, 346, 68, blue)
-    rect(355, 48, 40, 40, pal.TINY_BAND, blue, 1.6)
-    for u in (362, 375):
-        for v in (55, 70):
-            rect(u, v, 7, 9, "white", blue, 1.25)
-    text(229, 100, f"{high} Mosaic", 10, slate)
-    text(301, 100, f"K = {budget}", 10, blue, True)
-    text(375, 100, "Warp once", 10, blue, True)
-    # Use an explicit Arial subscript to preserve the 9.5 pt minimum in the PDF.
-    renderer = fig.canvas.get_renderer()
+    for x in (74.25, 150.75):
+        arrow(x-2.25, x+2.25, 28.5)
+        line([x, x], [45, 75.5])
+    rect(12, 21.5, 20, 14, p.GRID, p.OTHER, 0.6)
+    rect(15.5, 22, 13, 13, edge=p.OTHER, lw=1.2)
+    targets([(16.7, 23.2), (21.1, 24.4), (25.5, 23.6), (18, 29.4), (22.3, 31.7),
+             (25.4, 28.3)], 1.6, 2, p.OTHER, 0.8)
+    arrow(34.5, 41.5, 28.5)
+    rect(45, 21.5, 20, 14, p.GRID, p.OTHER, 0.6)
+    rect(42.2, 21.5, 2.8, 14, edge=p.LOSS, lw=0.85, ls=(0, (2, 1.4)))
+    r = 3.6 * 25.4 / 144
+    for cy in (25, 31.7):
+        for dy in (-r, r):
+            line([43.6-r, 43.6+r], [cy-dy, cy+dy], p.LOSS, 1)
+    rect(48.5, 22, 13, 13, edge=p.C, lw=1.3)
+    targets([(50.7, 24.2), (56.9, 30.2)], 2.2, 2.6, p.C, 0.9)
+    line([14.5, 14.5], [52.2, 66.2])
+    rect(14.5, 53.4, a*34/22, 4.2, p.OTHER)
+    rect(14.5, 60.9, c*34/22, 4.2, p.C)
 
-    def width_pt(value, prop):
-        return renderer.get_text_width_height_descent(value, prop, False)[0] * 72 / dpi
+    mosaic(80.5, 21, 15, 15, 88, 28.5, 0.9)
+    targets([(82.2, 22.5), (85.6, 25.1), (91.5, 23.5), (83.6, 31),
+             (89.2, 29.5), (92.5, 29.8), (89.6, 33), (92.8, 32.9)], 1.2, 1.5, p.INK, 0.7)
+    arrow(97, 102.5, 28.5)
+    mosaic(104.5, 20.5, 16, 16, 112.5, 28.5, 0.9)
+    for x, y in ((105.1, 21.1), (112.1, 21.1), (105.1, 28.1)):
+        rect(x, y, 7.8, 7.8, edge=p.OTHER, lw=0.6, ls=(0, (2, 1.5)))
+    rect(112, 28, 7.8, 7.8, p.HIGHLIGHT_ROW, p.TINY8, 1.6)
+    arrow(122, 127.5, 28.5, p.TINY8)
+    rect(129.5, 21, 15, 15, p.HIGHLIGHT_ROW, p.TINY8, 1.4)
+    targets([(132, 23.1), (138.6, 23.7), (132.8, 30.1), (139.2, 29.9)], 2.4, 2.8, p.TINY8, 1)
+    rect(81, 52.5, 63, 15, p.HIGHLIGHT_ROW, zorder=0)
+    rect(156.5, 19.5, 59.875, 22, p.HIGHLIGHT_ROW, zorder=0)
+    line([ZERO, ZERO], [52.2, 66.2])
+    rect(ZERO, 53.4, 6*hours[0], 4.2, p.TINY8)
+    rect(ZERO, 60.9, 6*hours[1], 4.2, p.FULL960)
+    line([6, 218.875], [80.5, 80.5], lw=0.6)
 
-    runs = [("Maximize survivors with s", 12.4, 119), ("ref", 9.6, 121.8), (f" ≤ {tau:g} px", 12.4, 119)]
-    widths = [width_pt(value, FontProperties(family="Arial", size=size)) for value, size, _ in runs]
-    gap = .75
-    x = mid - sum(widths) / 2 - gap
-    for (value, size, y), length in zip(runs, widths, strict=True):
-        text(x, y, value, size, align="left")
-        x += length + gap
-    text(207, 142, "Tiny GT coverage", 10.5, ink, True, "left")
-    text(397, 142, f"{tiny:.2f}%", 15.5, blue, True, "right")
-    text(mid, 164, f"Survival in replay ({replay_n:,} Mosaics)", 10, slate)
-    text(mid, 181, f"{before:.2f}%  \u2192  {after:.2f}%", 13.5, blue, True)
-    text(mid, 201, "Unchanged inference graph", 10.5, ink, True)
+    text(38.5, 7.5, "Tiny coverage falls", 11.5, bold=True)
+    text(38.5, 13.5, f"{low}×{low} input", 8.5, p.MUTED)
+    text(22, 40, f"A ({low})", 8.5)
+    text(55, 40, f"C ({high})", 8.5, p.C)
+    text(38.5, 48, f"Positive coverage ({n} Mosaics)", 9.5)
+    text(12.5, 55.5, "A", 9.5, ha="right")
+    text(44, 55.5, f"{a:.2f}%", 9.5, ha="left")
+    text(12.5, 63, "C", 9.5, p.C, "right")
+    text(37.5, 63, f"{c:.2f}%", 9.5, p.C, "left")
+    text(51.5, 63, f"{c-a:+.2f} pp".replace("-", "−"), 9.5, p.C, "left")
+    text(38.5, 74, "Border crops lose tiny GTs", 8.5)
+    text(112.5, 7.5, "Tiny8 selection", 11.5, p.TINY8, bold=True)
+    text(112.5, 13.5, f"{budget} box-only shifts", 8.5, p.MUTED)
+    text(88, 40, f"{high} Mosaic", 8.5, p.MUTED)
+    text(112.5, 40, f"K={budget}", 8.5, p.TINY8)
+    text(137, 40, "Warp once", 8.5, p.TINY8)
 
-    text(right, 15, "VisDrone test-dev", 13.5, ink, True)
-    text(right, 34, f"Blind test  \u00b7  {len(groups)} seeds  \u00b7  {primary:g}\u00d7 \u2248 {fppi:.0f} FP/img")
-    text(right, 58, f"Tiny recall gain over C at {primary:g}\u00d7", 11, ink, True)
-    for x, group, delta in zip((473, 575), groups, gains, strict=True):
-        text(x, 81, f"+{delta:.2f} pp", 15, blue, True)
-        text(x, 99, group.split("_")[1], 10, slate)
-    rect(425, 111, 198, .7, rule)
-    duration_label = ax.text(487, 135, f"{duration:.1f}%", family="Arial", size=15.5, weight="bold", color=blue, ha="right")
-    ax.text(490, 135, "of Full960 training time", family="Arial", size=10.5, weight="bold", color=full)
-    rect(425, 144, 198, 6, pal.GRID)
-    progress = rect(425, 144, 198*duration/100, 6, blue)
-    pal.verify(progress.get_facecolor(), pal.METHOD["Tiny8"], progress)
-    pal.verify(duration_label.get_color(), pal.METHOD["Tiny8"], duration_label)
-    text(right, 161, f"Batch size {batches[0]} vs. {batches[1]}", 10, slate)
-    text(right, 182, f"Higher AP{low} vs. Full960", 10.5, full, True)
-    text(right, 198, f"Tiny recall up at all {len(factors)} FP budgets", 10.5, ink, True)
+    runs = [("Maximize s", 9.5, 48), ("ref", 8.5, 48.9), (f" ≤ {tau:g} px", 9.5, 48)]
+    renderer = ax.figure.canvas.get_renderer()
+    widths = [renderer.get_text_width_height_descent(s, FontProperties(family="Arial", size=size),
+                                                      ismath=False)[0]*25.4/dpi for s, size, _ in runs]
+    x = 112.5 - (sum(widths)+0.5)/2
+    for (s, size, y), width in zip(runs, widths):
+        text(x, y, s, size, ha="left")
+        x += width + 0.25
 
-    rect(0, 216, w, h-216, pal.CAVEAT)
-    divider = .53 * w
-    # Center the complete contrast, with one natural word space between coloured runs.
-    parts = [(f"Rand8 leads mean AP{high}", pal.METHOD["Rand8"]),
-             (f"({ap['Rand8']:.2f}% vs.", ink), (f"{ap['Tiny8']:.2f}% for Tiny8)", blue)]
-    prop = FontProperties(family="Arial", weight="bold", size=10.5)
-    space = width_pt(" ", prop)
-    x = (divider - sum(width_pt(v, prop) for v, _ in parts) - 2*space) / 2
-    for value, color in parts:
-        text(x, 235, value, 10.5, color, True, "left")
-        x += width_pt(value, prop) + space
-    rect(divider - .45, 226, .9, 18, pal.RULE)
-    text((divider + w) / 2, 235, "Total box density (All8) remains a competing factor.", 10.5, pal.METHOD["All8"])
+    text(96.7, 60, "Tiny8 coverage", 9.5)
+    text(126.5, 57.2, f"{tiny:.2f}%", 13.5, p.TINY8, bold=True)
+    text(126.5, 63.25, f"({tiny-c:+.2f} pp vs C)", 9.5, p.TINY8, bold=True)
+    text(112.5, 74, "0 inference overhead", 8.5)
+    text(186.44, 7.5, "VisDrone test-dev", 11.5, bold=True)
+    text(186.44, 13.5, f"Blind · {len(groups)} seeds · ~{fppi:.0f} FP/img", 8.5, p.MUTED)
+    text(186.44, 23, "Tiny recall vs C", 9.5)
+    for x, group, gain in zip((171.5, 201.4), groups, gains, strict=True):
+        text(x, 31.5, f"{gain:+.2f} pp", 13.5, p.TINY8, bold=True)
+        text(x, 38.5, group.split("_")[1], 8.5, p.MUTED)
+    # Center the three runs together, keeping both parentheses in the heading ink.
+    title = [("Training time (", p.INK), (f"−{100-duration:.1f}%", p.TINY8), (")", p.INK)]
+    font = FontProperties(family="Arial", size=9.5)
+    widths = [renderer.get_text_width_height_descent(s, font, ismath=False)[0]*25.4/dpi for s, _ in title]
+    x = 186.44 - (sum(widths)+0.04)/2
+    for (s, color), width in zip(title, widths):
+        text(x, 48, s, 9.5, color, "left")
+        x += width + 0.02
+
+    text(ZERO-GAP, 55.5, f"Tiny8 (b={batches[0]})", 8.5, p.TINY8, "right", True)
+    text(ZERO+6*hours[0]+GAP, 55.5, f"{hours[0]:.2f} h", 9.5, p.TINY8, "left")
+    text(ZERO-GAP, 63, f"Full960 (b={batches[1]})", 8.5, p.FULL960, "right")
+    text(ZERO+6*hours[1]+GAP, 63, f"{hours[1]:.2f} h", 9.5, p.FULL960, "left")
+    text(186.44, 74, f"Higher AP{low} · {len(factors)}/{len(factors)} FP budgets", 8.5)
+    text(112.44, 85.2, f"Trade-offs: Rand8 led AP{high} ({ap['Rand8']:.2f}% vs {ap['Tiny8']:.2f}%); "
+         f"Full960 led >24 px (+{gap:.2f} pp); "
+         "All8 shares high tiny density.", 8.5, p.MUTED)
 
     return fig, dict(font="Arial", coverage_pct=[a, c, tiny], change_pp=c-a, probe_mosaics=n,
                      replay_mosaics=replay_n, survival_pct=[before, after], translations=budget,
                      reference_px=tau, primary_deltas_pp=gains, fp_per_image=fppi,
                      time_pct=duration, batch_sizes=batches, budgets=factors,
+                     training_hours=hours, full960_gt24_lead_pp=gap,
                      mean_ap={m: ap[m] for m in ("Rand8", "Tiny8")})
 
 
 def build(folder):
-    folder.mkdir(exist_ok=True, parents=True)
-    plt.rcParams.update({"pdf.fonttype": 42, "savefig.bbox": None})
-    fig, report = graphical_abstract(load()["evidence"], 300)
-    # Preserve the 2656 x 1062 artwork at a 140.55 mm print width, including strokes.
-    dpi = 480
-    ratio = 300 / dpi
-    fig.set_size_inches(2656 / dpi, 1062 / dpi)
-    fig.set_dpi(dpi)
-    for ax in fig.axes:
-        for artist in ax.texts:
-            artist.set_fontsize(artist.get_fontsize() * ratio)
-        for patch in ax.patches:
-            patch.set_linewidth(patch.get_linewidth() * ratio)
+    dpi = 300
+    plt.rcParams.update({"font.family": "Arial", "pdf.fonttype": 42, "savefig.bbox": None,
+                         "path.simplify": False, "lines.scale_dashes": False, "image.composite_image": False})
+    fig, report = graphical_abstract(load()["evidence"], dpi)
     fig.canvas.draw()
     bounds = []
-    for t in fig.findobj(Text):
-        if t.get_visible() and t.get_text().strip():
-            b = t.get_window_extent(fig.canvas.get_renderer())
-            if not (fig.bbox.contains(*b.min) and fig.bbox.contains(*b.max)):
-                raise ValueError(f"Clipped text: {t}")
-            if any(b.overlaps(previous) for previous in bounds):
-                raise ValueError(f"Overlapping text: {t}")
-            bounds.append(b)
+    for t in fig.axes[0].texts:
+        b = t.get_window_extent(fig.canvas.get_renderer())
+        if not (fig.bbox.contains(*b.min) and fig.bbox.contains(*b.max)):
+            raise ValueError(f"Clipped text: {t}")
+        if any(b.overlaps(previous) for previous in bounds):
+            raise ValueError(f"Overlapping text: {t}")
+        bounds.append(b)
+
     pdf, png, tiff = io.BytesIO(), io.BytesIO(), io.BytesIO()
     fig.savefig(pdf, format="pdf", metadata={"CreationDate": None, "ModDate": None})
-    fig.savefig(png, format="png", dpi=dpi)
-    with Image.open(png) as im:
-        if im.size != (2656, 1062):
-            raise ValueError(im.size)
-        im.convert("RGB").save(tiff, format="TIFF", compression="tiff_lzw", dpi=(dpi, dpi))
-    scratch = folder / f"{uuid4().hex}.pdf"
-    scratch.write_bytes(pdf.getvalue())
-    try:
-        audit, failures = ns.audit_figure(fig, pdf_path=scratch, width_mm=2656 * 25.4 / dpi, verbose=False)
-    finally:
-        scratch.unlink()
+    rgba = np.asarray(fig.canvas.buffer_rgba()).copy()
     plt.close(fig)
+    if rgba.shape != (1062, 2656, 4) or not (rgba[:, :, 3] == 255).all():
+        raise ValueError("Unexpected canvas size or opacity")
+    # Avoid retired inks produced by antialiasing, changing blue by one level at those edges.
+    pixels = rgba.view(">u4").reshape(rgba.shape[:2])
+    for code in (p.Abstract.TINY_BAND, p.Abstract.PANEL, "#FAFCFC"):
+        rgba[:, :, 2][pixels == int(code[1:] + "FF", 16)] -= 1
+    image = Image.fromarray(rgba).convert("RGB")
+    image.save(png, format="PNG", dpi=(dpi, dpi))
+    image.save(tiff, format="TIFF", compression="tiff_lzw", dpi=(dpi, dpi))
+    # libtiff leaves the alignment byte after the last strip unspecified.
+    with Image.open(tiff) as tif:
+        end = tif.tag_v2[273][-1] + tif.tag_v2[279][-1]
+    with tiff.getbuffer() as raw:
+        ifd = int.from_bytes(raw[4:8], "little")
+        if raw[:4] != b"II*\0" or ifd-end not in (0, 1):
+            raise ValueError("Unexpected TIFF strip layout")
+        raw[end:ifd] = bytes(ifd-end)
+
+    # This standalone upload has its own physical dimensions and four type sizes.
     doc = PdfReader(pdf, strict=True)
-    if failures or len(doc.pages) != 1 or doc.pages[0].images:
-        raise ValueError(audit)
+    page = doc.pages[0]
+    size = [float(page.mediabox.width), float(page.mediabox.height)]
+    sizes = sorted({float(args[1]) for args, op in page.get_contents().operations if op == b"Tf"})
+    if len(doc.pages) != 1 or size != [637.44, 254.88] or page.images or sizes != [8.5, 9.5, 11.5, 13.5]:
+        raise ValueError(f"Unexpected abstract page or type sizes: {size}, {sizes}")
+    fonts = []
+    for ref in page["/Resources"]["/Font"].values():
+        font = ref.get_object()
+        child = font["/DescendantFonts"][0].get_object()
+        if child["/Subtype"] != "/CIDFontType2" or not child["/FontDescriptor"]["/FontFile2"].get_data():
+            raise ValueError("Expected embedded TrueType fonts")
+        fonts.append(font["/BaseFont"].split("+")[-1])
+    if sorted(fonts) != ["Arial-BoldMT", "ArialMT"]:
+        raise ValueError(fonts)
     files = {"Graphical_Abstract." + ext: stream.getvalue()
              for ext, stream in [("pdf", pdf), ("png", png), ("tif", tiff)]}
-    report.update(nature_audit=audit, dpi=dpi, text_boxes_checked=len(bounds),
-                  sha256={k: digest(v) for k, v in files.items()})
+    report.update(pdf_audit=dict(page_size_pt=size, font_sizes_pt=sizes, embedded=sorted(fonts)),
+                  dpi=dpi, text_boxes_checked=len(bounds), sha256={k: digest(v) for k, v in files.items()})
     files["abstract_audit.json"] = json.dumps(report, indent=2, allow_nan=False).encode()
     publish(folder, files)
-    print("Graphical abstract: 2656 x 1062,", len(bounds), "text boxes,", failures, "violations")
+    print("Graphical abstract: 2656 x 1062,", len(bounds), "text boxes, 300 dpi")
 
 
 if __name__ == "__main__":

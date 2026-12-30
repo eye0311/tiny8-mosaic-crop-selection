@@ -67,7 +67,7 @@ The original folder is `analysis/stage4_seadronessee_20261221/`.
 | `paper/scripts/build_manuscript_elsarticle_v2.py`, lines 79–94 | Display-name normalization at the end of `build_appendices.py` |
 | `paper/scripts/build_figures_v4.py`, `paper/figures_v4/figures_v4_audit.json` | `visualization/build_figures.py`, `visualization/build_photo_figures.py` and `evidence/qualitative_examples.json` |
 | `paper/scripts/palette_v4.py`, `paper/scripts/palette_v3.py` | `visualization/palette.py` |
-| `paper/scripts/build_graphical_abstract.py` | `visualization/build_graphical_abstract.py` with a separate physical-size audit |
+| `build_graphical_abstract_v4_b4.py` (B4 submission artwork) | `visualization/build_graphical_abstract.py` reproduces the 2,656 × 1,062 PNG and TIFF at 300 dpi and the 224.875 × 89.916 mm vector PDF. See `pdf_audit` in `abstract_audit.json` for the page size, embedded fonts and four type sizes. |
 | Original MIT style code | Unmodified `visualization/nature_style.py`, credited in [third-party notices](../THIRD_PARTY_NOTICES.md) |
 
 The public table test compares the final byte digests directly. This removes the runtime need for private preliminary tables, report folders and the submission archive.

@@ -19,7 +19,11 @@ python -B visualization/build_graphical_abstract.py --out outputs
 
 The tables are LaTeX fragments for inclusion in a document, with JSON field audits. T1–T4 check 712 displayed fields. A–H contain 7, 10, 10, 10, 14, 8, 3 and 12 tables, respectively. Source pointers cover 17,575 numeric fields. Empty entries in historical grids remain dashes. The test suite checks the 12 fragment hashes after applying final display names.
 
-Figure generation uses the pinned public evidence, palettes and local MIT style code. The PDF audit checks physical size, embedded type and text placement. The five quantitative figures use 162 mm pages. For the separate graphical abstract the public renderer keeps the 2,656 × 1,062 raster and uses 480 dpi, or about 140.55 mm in print. This scales the artwork, fonts and strokes together from the original 300 dpi layout. The printed page size and density metadata differ from the submission. Figure hashes can depend on font revisions and library versions.
+Figure generation uses the pinned public evidence, palettes and local MIT style code. The PDF audit checks physical size, embedded type and text placement. The five quantitative figures use 162 mm pages.
+
+The separate graphical abstract reproduces the B4 design used for submission. `Graphical_Abstract.png` and `Graphical_Abstract.tif` are 2,656 × 1,062 RGB images at 300 dpi. PNG stores density in whole pixels per metre, so readers may report 299.9994 dpi. `Graphical_Abstract.pdf` is a vector page measuring 637.44 × 254.88 pt (224.875 × 89.916 mm). Its size comes from the PDF page box, independent of PNG rounding.
+
+The separate `abstract_audit.json` records the output hashes, resolution and text box count. Its `pdf_audit` entry lists the page size, embedded Arial fonts and four type sizes (8.5, 9.5, 11.5 and 13.5 pt). Figure hashes can depend on font revisions and library versions.
 
 ## Local photographs
 
